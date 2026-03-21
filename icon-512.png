@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Pedros Ops"/>
+<meta name="description" content="National Operations Management — Richard Naidu"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<title>Pedros Ops</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div>
+      <div class="header-logo">PEDROS OPS</div>
+      <div class="header-sub">Richard Naidu · National Sr. Ops</div>
+    </div>
+    <div class="header-right">
+      <button class="btn-icon" id="btn-export" title="Export Excel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <div class="screen active" id="screen-dashboard">
+    <div class="hero">
+      <div class="hero-title">NATIONAL SENIOR OPERATIONS MANAGER</div>
+      <div class="hero-name">RICHARD NAIDU</div>
+      <div class="hero-role">Pedros Chicken · Corporate Stores · South Africa</div>
+      <div class="hero-date" id="dash-date"></div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px;">
+      <div class="section-label" style="margin:20px 0 8px;">KPI SNAPSHOT</div>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px;" id="btn-open-kpi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Update
+      </button>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">Monthly Revenue</div>
+        <div class="metric-value" id="kpi-revenue">R141.2M</div>
+        <div class="metric-sub">R1.69B annualised</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">EBITDA</div>
+        <div class="metric-value" id="kpi-ebitda">R18.05M</div>
+        <div class="metric-sub metric-trend-up" id="kpi-pct">12.78% margin</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Monthly NPAT</div>
+        <div class="metric-value" id="kpi-npat">R9.52M</div>
+        <div class="metric-sub metric-trend-up">+343% since Oct '23</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Corporate Stores</div>
+        <div class="metric-value" id="kpi-stores">81</div>
+        <div class="metric-sub">+108% since joining</div>
+      </div>
+    </div>
+
+    <div class="section-label">STORE VISIT HEALTH</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div class="overdue-count" id="dash-overdue">0</div>
+          <div class="overdue-label">stores overdue (&gt;60 days)</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--text3);" id="dash-never">0</div>
+          <div style="font-size:11px;color:var(--text3);">never visited</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-top:8px;" id="dash-overdue-total"></div>
+      <div style="margin-top:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:4px;">
+          <span>Stores visited</span>
+          <span id="visit-pct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="visit-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-label">NO PRESSURE, NO DIAMONDS</div>
+    <div class="card" style="border-color:var(--gold-dark);background:linear-gradient(135deg,#1a1408,#141414);">
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;">
+        108% store growth · R2.15M → R9.52M NPAT · 39 → 81 stores<br/>
+        <span style="color:var(--gold);">Lead by example. Build what outlasts a job title.</span>
+      </div>
+    </div>
+
+    <div style="height:8px;"></div>
+  </div>
+
+  <!-- PLANNER -->
+  <div class="screen" id="screen-planner">
+    <div style="display:flex;align-items:center;gap:8px;padding:12px 16px 0;">
+      <button class="btn-icon" id="btn-prev-month">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div style="flex:1;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);letter-spacing:0.05em;" id="planner-month-label">March 2026</div>
+      <button class="btn-icon" id="btn-next-month">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="section-label">WEEKS</div>
+    <div id="weeks-container"></div>
+    <div style="height:80px;"></div>
+  </div>
+
+  <!-- VISITS -->
+  <div class="screen" id="screen-visits">
+    <div class="metric-grid" style="margin-top:16px;">
+      <div class="metric-card">
+        <div class="metric-label">Overdue</div>
+        <div class="metric-value" style="color:var(--danger);" id="visit-overdue-count">0</div>
+        <div class="metric-sub">60+ days since visit</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Total Stores</div>
+        <div class="metric-value" id="visit-total-count">0</div>
+        <div class="metric-sub"><span id="visit-never-count">0</span> never visited</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;align-items:center;padding:12px 16px 0;">
+      <button class="btn btn-outline btn-sm sort-btn active" data-sort="overdue">Overdue first</button>
+      <button class="btn btn-outline btn-sm sort-btn" data-sort="alpha">A–Z</button>
+      <button class="btn btn-outline btn-sm sort-btn" data-sort="visits">Most visits</button>
+    </div>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="store-search" class="form-group" style="margin-bottom:0;" placeholder="Search stores…"/>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div id="store-list"></div>
+    </div>
+
+    <div style="height:80px;"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-screen="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item" data-screen="planner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Planner
+    </button>
+    <button class="nav-item" data-screen="visits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Visits
+      <span class="nav-badge" id="visit-nav-badge" style="display:none;">0</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- FABs -->
+<button class="fab" id="btn-add-week" style="display:none;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+<button class="fab" id="btn-open-log" style="display:none;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BACKDROP -->
+<div class="sheet-backdrop" id="backdrop"></div>
+
+<!-- SHEET: LOG VISIT -->
+<div class="bottom-sheet" id="sheet-log">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">Log Store Visit</div>
+  <div class="sheet-body">
+    <div class="form-group">
+      <label>Store</label>
+      <input type="text" id="log-store" placeholder="Store name" list="store-dl" autocomplete="off"/>
+      <datalist id="store-dl"></datalist>
+    </div>
+    <div class="form-group">
+      <label>Visit Date</label>
+      <input type="date" id="log-date"/>
+    </div>
+  </div>
+  <div class="sheet-footer">
+    <button class="btn btn-outline" style="flex:1;" onclick="closeSheets()">Cancel</button>
+    <button class="btn btn-gold" style="flex:2;" id="btn-save-visit">Log Visit</button>
+  </div>
+</div>
+
+<!-- SHEET: ADD/EDIT WEEK -->
+<div class="bottom-sheet" id="sheet-week">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title" id="sheet-week-title">Add Week</div>
+  <div class="sheet-body">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Start Date</label>
+        <input type="date" id="week-start"/>
+      </div>
+      <div class="form-group">
+        <label>End Date</label>
+        <input type="date" id="week-end"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Focus Areas (one per line)</label>
+      <textarea id="week-focus" placeholder="Store visits&#10;Corp template&#10;Labour cost review"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Daily Tasks (one per line per day)</label>
+      <div class="day-grid">
+        <div class="day-col"><div class="day-head">MON</div><textarea id="wd-mon"></textarea></div>
+        <div class="day-col"><div class="day-head">TUES</div><textarea id="wd-tue"></textarea></div>
+        <div class="day-col"><div class="day-head">WED</div><textarea id="wd-wed"></textarea></div>
+        <div class="day-col"><div class="day-head">THURS</div><textarea id="wd-thu"></textarea></div>
+        <div class="day-col"><div class="day-head">FRI</div><textarea id="wd-fri"></textarea></div>
+        <div class="day-col"><div class="day-head">SAT</div><textarea id="wd-sat"></textarea></div>
+        <div class="day-col"><div class="day-head">SUN</div><textarea id="wd-sun"></textarea></div>
+      </div>
+    </div>
+  </div>
+  <div class="sheet-footer">
+    <button class="btn btn-outline" style="flex:1;" onclick="closeSheets()">Cancel</button>
+    <button class="btn btn-gold" style="flex:2;" id="btn-save-week">Save Week</button>
+  </div>
+</div>
+
+<!-- SHEET: KPI EDITOR -->
+<div class="bottom-sheet" id="sheet-kpi">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">Update KPIs</div>
+  <div class="sheet-body">
+    <div class="kpi-row"><span class="kpi-label">Monthly Revenue (Rm)</span><input class="kpi-input" id="kpi-edit-revenue" type="number" step="0.1"/></div>
+    <div class="kpi-row"><span class="kpi-label">EBITDA (Rm)</span><input class="kpi-input" id="kpi-edit-ebitda" type="number" step="0.01"/></div>
+    <div class="kpi-row"><span class="kpi-label">EBITDA Margin (%)</span><input class="kpi-input" id="kpi-edit-ebitdaPct" type="number" step="0.01"/></div>
+    <div class="kpi-row"><span class="kpi-label">Monthly NPAT (Rm)</span><input class="kpi-input" id="kpi-edit-npat" type="number" step="0.01"/></div>
+    <div class="kpi-row"><span class="kpi-label">Corporate Stores</span><input class="kpi-input" id="kpi-edit-stores" type="number" step="1"/></div>
+  </div>
+  <div class="sheet-footer">
+    <button class="btn btn-outline" style="flex:1;" onclick="closeSheets()">Cancel</button>
+    <button class="btn btn-gold" style="flex:2;" id="btn-save-kpi">Save KPIs</button>
+  </div>
+</div>
+
+<!-- Show FAB based on active screen -->
+<script>
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const s = btn.dataset.screen;
+    document.getElementById('btn-add-week').style.display = s==='planner' ? 'flex' : 'none';
+    document.getElementById('btn-open-log').style.display = s==='visits' ? 'flex' : 'none';
+  });
+});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
